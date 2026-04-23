@@ -71,11 +71,15 @@ const SplashScreen = ({ onComplete }) => {
 // ==========================================
 // 2. 3D ENVELOPE COMPONENT
 // ==========================================
+// ==========================================
+// 2. 3D ENVELOPE COMPONENT (Mobile Optimized)
+// ==========================================
 const Envelope = ({ onOpen }) => {
   const handleOpen = () => {
+    // 1. Reduced particle count slightly for zero frame-drops on older phones
     confetti({
-      particleCount: 150,
-      spread: 100,
+      particleCount: 100, 
+      spread: 80,
       origin: { y: 0.6 },
       colors: ['#B76E79', '#FDFBF7', '#5C162E', '#EAB308']
     });
@@ -85,26 +89,35 @@ const Envelope = ({ onOpen }) => {
   return (
     <motion.div
       key="envelope"
-      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.5, filter: "blur(10px)" }}
-      transition={{ duration: 1.2, ease: "easeInOut" }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#5C162E] overflow-hidden"
+      // 2. Reduced exit scale and blur to prevent lag spikes on mobile browsers
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.1, filter: "blur(4px)" }}
+      transition={{ duration: 1, ease: "easeInOut" }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#5C162E] overflow-hidden supports-[height:100dvh]:h-[100dvh]"
     >
-      {/* Decorative background overlay */}
       <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent"></div>
 
-      <Tilt glareEnable={true} glareMaxOpacity={0.3} glareColor="#ffffff" glarePosition="all" scale={1.05} transitionSpeed={2500}>
-        <div className="relative flex flex-col items-center justify-center p-8 bg-[#FDFBF7] rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] w-[90vw] max-w-md aspect-[3/4] text-center border-[8px] border-[#B76E79]/20 transform-gpu">
-          <div className="absolute top-4 left-4 right-4 bottom-4 border border-[#B76E79]/40 rounded-lg pointer-events-none"></div>
+      {/* 3. Added gyroscope={false} to stop jittery movement while users are holding their phones */}
+      <Tilt glareEnable={true} glareMaxOpacity={0.2} glareColor="#ffffff" glarePosition="all" scale={1.02} tiltMaxAngleX={10} tiltMaxAngleY={10} gyroscope={false} transitionSpeed={2500}>
+        <div className="relative flex flex-col items-center justify-center p-6 sm:p-8 bg-[#FDFBF7] rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] w-[92vw] sm:w-[90vw] max-w-md aspect-[3/4] text-center border-[6px] sm:border-[8px] border-[#B76E79]/20 transform-gpu">
+          <div className="absolute top-3 left-3 right-3 bottom-3 sm:top-4 sm:left-4 sm:right-4 sm:bottom-4 border border-[#B76E79]/40 rounded-lg pointer-events-none"></div>
           
-          <motion.div animate={{ scale: [1, 1.1, 1] }} transition={{ repeat: Infinity, duration: 2 }}>
-            <Heart className="w-16 h-16 mx-auto mb-6 text-[#B76E79] fill-current shadow-inner" />
+          <motion.div animate={{ scale: [1, 1.08, 1] }} transition={{ repeat: Infinity, duration: 2.5 }}>
+            <Heart className="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-4 sm:mb-6 text-[#B76E79] fill-current shadow-inner" />
           </motion.div>
           
-          <h1 className="text-4xl font-serif text-[#5C162E] mb-2 font-bold drop-shadow-sm">{BRIDE_NAME} & {GROOM_NAME}</h1>
-          <p className="text-[#B76E79] tracking-[0.3em] text-xs font-bold uppercase mb-12">Are Getting Married</p>
-          <p className="text-gray-500 italic mb-10 font-serif">A Special Invitation For You</p>
+          {/* 4. Responsive Text Scaling: Prevents long names from breaking onto 3 lines on small iPhones */}
+          <h1 className="text-4xl sm:text-4xl md:text-5xl font-serif text-[#5C162E] mb-2 font-bold drop-shadow-sm px-2">
+            {BRIDE_NAME} <span className="text-[#B76E79]">&</span> {GROOM_NAME}
+          </h1>
           
-          <button onClick={handleOpen} className="relative px-10 py-4 bg-gradient-to-r from-[#5C162E] to-[#B76E79] text-white rounded-full uppercase tracking-wider text-sm font-bold shadow-[0_10px_20px_rgba(183,110,121,0.4)] hover:shadow-[0_15px_30px_rgba(183,110,121,0.6)] transition-all hover:-translate-y-1">
+          <p className="text-[#B76E79] tracking-[0.2em] sm:tracking-[0.3em] text-[10px] sm:text-xs font-bold uppercase mb-8 sm:mb-12">Are Getting Married</p>
+          <p className="text-gray-500 italic mb-8 sm:mb-10 font-serif text-sm sm:text-base">A Special Invitation For You</p>
+          
+          {/* 5. Added active:scale-95 for tactile mobile tap feedback */}
+          <button 
+            onClick={handleOpen} 
+            className="relative px-8 sm:px-10 py-3 sm:py-4 bg-gradient-to-r from-[#5C162E] to-[#B76E79] text-white rounded-full uppercase tracking-wider text-xs sm:text-sm font-bold shadow-lg transition-all active:scale-95 sm:hover:-translate-y-1 sm:hover:shadow-[0_15px_30px_rgba(183,110,121,0.6)]"
+          >
             <span className="absolute inset-0 rounded-full animate-ping bg-[#B76E79] opacity-30"></span>
             Break the Seal
           </button>
@@ -151,7 +164,8 @@ const Hero = ({ onEnter }) => {
           Welcome to the beginning of our forever
         </motion.p>
         
-        <motion.h1 initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.8, duration: 0.8 }} className="text-6xl md:text-8xl font-serif text-white font-bold mb-10 drop-shadow-2xl">
+        <motion.h1  initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.8, duration: 0.8 }} 
+          className="text-5xl sm:text-6xl md:text-8xl font-serif text-white font-bold mb-10 drop-shadow-2xl">
           {BRIDE_NAME} <span className="text-[#B76E79]">&</span> {GROOM_NAME}
         </motion.h1>
 

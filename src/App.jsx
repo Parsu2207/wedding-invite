@@ -295,6 +295,7 @@ const events = [
   { id: "wedding", title: "The Wedding", date: "May 10", time: "12:36 PM", location: "Mangal Karyalay, Dhamne road, Chavdi galli, vadgoan, Belgaum", icon: <Sparkles className="w-8 h-8 text-300" />, color: "#0F172A", spotlightColor: "rgba(113, 199, 239, 0.35)", textTheme: "text-white", highlight: true, desc: "The sacred vows. Witness us tie the knot under the stars in a traditional ceremony." },
   { id: "Pooja", title: "Pooja", date: "May 11", time: "11:00 AM", location: "Khanapur, Nandgad road, Karambal", icon: <Flame className="w-8 h-8 text-red-500" />, color: "#EA580C", spotlightColor: "rgba(249, 115, 22, 0.4)", textTheme: "text-[#E0E7FF]", desc: "Time to celebrate! Join us for a night of dancing, toasts, and a grand feast." },
 ];
+
 const Itinerary = ({ onEnter }) => {
   const [selectedEvent, setSelectedEvent] = useState(null);
   
@@ -343,7 +344,9 @@ const Itinerary = ({ onEnter }) => {
 
             return (
               <Tilt key={event.id} tiltMaxAngleX={5} tiltMaxAngleY={5} scale={1.02} transitionSpeed={2000}>
-                <motion.div layoutId={`card-${event.id}`} onClick={() => setSelectedEvent(event)} onMouseMove={handleMouseMove} onTouchMove={handleTouchMove} className={`group relative overflow-hidden cursor-pointer p-8 rounded-3xl shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] border flex items-center gap-6 ${event.highlight ? 'bg-[#5C162E] text-white border-transparent' : 'bg-[#FDFBF7]/90 backdrop-blur-md border-white/50 text-[#5C162E] hover:bg-[#FDFBF7]'} transition-colors`}>
+                <motion.div layoutId={`card-${event.id}`} onClick={() => setSelectedEvent(event)} onMouseMove={handleMouseMove} onTouchMove={handleTouchMove} 
+                  className={`group relative overflow-hidden cursor-pointer p-8 rounded-3xl shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] border flex items-center gap-6 
+                  ${event.highlight ? 'bg-[#5C162E] text-white border-transparent' : 'bg-[#FDFBF7]/90 backdrop-blur-md border-white/50 text-[#5C162E] hover:bg-[#FDFBF7]'} transition-colors`}>
                   <motion.div
                     className="pointer-events-none absolute -inset-px rounded-3xl opacity-0 transition duration-500 group-hover:opacity-100"
                     style={{
@@ -357,9 +360,8 @@ const Itinerary = ({ onEnter }) => {
                     }}
                   />
                   <motion.div layoutId={`icon-${event.id}`} className={`relative z-10 p-4 rounded-full ${event.highlight ? 'bg-white/20' : 'bg-[#5C162E]/10'}`}>{event.icon}</motion.div>
-                  <div className="relative z-10">
+                  <div className="relative z-10 flex flex-col items-center">
                     <motion.h3 layoutId={`title-${event.id}`} className="text-2xl font-serif font-semibold mb-1">{event.title}</motion.h3>
-                    <p className={`font-medium ${event.highlight ? 'text-white/80' : 'text-gray-600'}`}>{event.date} • {event.time}</p>
                   </div>
                 </motion.div>
               </Tilt>
